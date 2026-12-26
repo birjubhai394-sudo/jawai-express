@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jawai Express - Leopards & Wilderness Safaris</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        jawai: {
+                            gold: '#D4AF37',
+                            dark: '#0B0F12',
+                            card: '#131A21',
+                            accent: '#C5A880',
+                            earth: '#2A241E'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-bg {
+            background: linear-gradient(to bottom, rgba(11, 15, 18, 0.4), rgba(11, 15, 18, 0.95)), url('https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .glow-gold {
+            box-shadow: 0 0 25px -5px rgba(212, 175, 55, 0.3);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0B0F12;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #2A241E;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body class="bg-jawai-dark text-gray-100 font-sans antialiased selection:bg-jawai-gold selection:text-jawai-dark custom-scrollbar">
+
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-jawai-dark/85 backdrop-blur-md border-b border-gray-800 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <div class="w-10 h-10 rounded-full bg-jawai-gold/10 border border-jawai-gold flex items-center justify-center text-jawai-gold font-serif font-bold text-xl">
+                    JE
+                </div>
+                <div>
+                    <span class="text-xl font-serif font-bold tracking-wider text-white">JAWAI<span class="text-jawai-gold">EXPRESS</span></span>
+                    <span class="block text-[10px] tracking-widest text-gray-400 uppercase">Leopard Hills & Wilderness</span>
+                </div>
+            </div>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-300">
+                <a href="#about" class="hover:text-jawai-gold transition-colors">About Jawai</a>
+                <a href="#safari" class="hover:text-jawai-gold transition-colors">Safari Packages</a>
+                <a href="#experience" class="hover:text-jawai-gold transition-colors">The Experience</a>
+                <a href="#gallery" class="hover:text-jawai-gold transition-colors">Gallery</a>
+                <a href="#contact" class="hover:text-jawai-gold transition-colors">Contact</a>
+            </nav>
+
+            <!-- Book Safari CTA -->
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="tel:+919876543210" class="text-sm text-gray-300 hover:text-jawai-gold flex items-center gap-2">
+                    <i class="fa-solid fa-phone text-jawai-gold"></i>
+                    <span>+91 98765 43210</span>
+                </a>
+                <button onclick="openModal()" class="bg-jawai-gold hover:bg-yellow-600 text-jawai-dark font-semibold px-6 py-2.5 rounded-full transition-all duration-300 transform hover:scale-105 glow-gold flex items-center gap-2 text-sm">
+                    <i class="fa-solid fa-binoculars"></i>
+                    <span>Book Safari</span>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-gray-300 hover:text-white focus:outline-none p-2">
+                <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-jawai-card border-b border-gray-800 px-4 pt-2 pb-6 space-y-4">
+            <a href="#about" onclick="toggleMobileMenu()" class="block py-2 text-gray-300 hover:text-jawai-gold">About Jawai</a>
+            <a href="#safari" onclick="toggleMobileMenu()" class="block py-2 text-gray-300 hover:text-jawai-gold">Safari Packages</a>
+            <a href="#experience" onclick="toggleMobileMenu()" class="block py-2 text-gray-300 hover:text-jawai-gold">The Experience</a>
+            <a href="#gallery" onclick="toggleMobileMenu()" class="block py-2 text-gray-300 hover:text-jawai-gold">Gallery</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 text-gray-300 hover:text-jawai-gold">Contact</a>
+            <div class="pt-2">
+                <button onclick="openModal(); toggleMobileMenu();" class="w-full bg-jawai-gold text-jawai-dark font-semibold py-3 rounded-full text-center flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-binoculars"></i>
+                    <span>Book Safari Now</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center justify-center pt-20 pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-t from-jawai-dark via-transparent to-transparent"></div>
+        <div class="max-w-5xl mx-auto text-center relative z-10 space-y-8">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-jawai-earth/80 border border-jawai-gold/30 text-jawai-gold text-xs sm:text-sm tracking-wider uppercase backdrop-blur-sm animate-pulse">
+                <i class="fa-solid fa-paw"></i>
+                <span>Land of the Leopards • Rajasthan</span>
+            </div>
+            
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-serif font-bold tracking-tight text-white leading-tight">
+                Witness the Untamed <br class="hidden sm:inline">Beauty of <span class="text-jawai-gold italic">Jawai Express</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-base sm:text-xl text-gray-300 font-light">
+                Embark on a thrilling, luxury wildlife safari amidst ancient granite hills where majestic leopards roam freely alongside the local pastoral communities.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                <button onclick="openModal()" class="w-full sm:w-auto bg-jawai-gold hover:bg-yellow-600 text-jawai-dark font-bold px-8 py-4 rounded-full transition-all duration-300 transform hover:scale-105 glow-gold flex items-center justify-center gap-3 text-base">
+                    <i class="fa-solid fa-compass text-lg"></i>
+                    <span>Book Your Safari</span>
+                </button>
+                <a href="#safari" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white font-medium px-8 py-4 rounded-full transition-all duration-300 backdrop-blur-sm border border-white/20 flex items-center justify-center gap-2 text-base">
+                    <span>Explore Packages</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- Quick Stats Bar -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-12 max-w-4xl mx-auto">
+                <div class="bg-jawai-card/70 backdrop-blur-md border border-gray-800 p-4 rounded-2xl text-center">
+                    <div class="text-2xl sm:text-3xl font-serif font-bold text-jawai-gold">60+</div>
+                    <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Wild Leopards</div>
+                </div>
+                <div class="bg-jawai-card/70 backdrop-blur-md border border-gray-800 p-4 rounded-2xl text-center">
+                    <div class="text-2xl sm:text-3xl font-serif font-bold text-jawai-gold">100%</div>
+                    <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Sighting Record</div>
+                </div>
+                <div class="bg-jawai-card/70 backdrop-blur-md border border-gray-800 p-4 rounded-2xl text-center">
+                    <div class="text-2xl sm:text-3xl font-serif font-bold text-jawai-gold">4x4</div>
+                    <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Modified Jeeps</div>
+                </div>
+                <div class="bg-jawai-card/70 backdrop-blur-md border border-gray-800 p-4 rounded-2xl text-center">
+                    <div class="text-2xl sm:text-3xl font-serif font-bold text-jawai-gold">Expert</div>
+                    <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Local Trackers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <div class="inline-flex items-center gap-2 text-jawai-gold text-sm tracking-widest uppercase font-semibold">
+                    <i class="fa-solid fa-mountain"></i>
+                    <span>The Wilderness</span>
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-serif font-bold text-white leading-tight">
+                    Where Man and Predator Live in <span class="text-jawai-gold italic">Harmony</span>
+                </h2>
+                <p class="text-gray-300 font-light leading-relaxed">
+                    Jawai is unlike any other wildlife destination in the world. Here, there are no formal fences or national park boundaries. Wild leopards roam freely among ancient granite rock formations and rural settlements, protected by the deep-rooted cultural ethos of the Rabari herdsmen.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    <div class="flex items-start gap-3 bg-jawai-card p-4 rounded-xl border border-gray-800">
+                        <i class="fa-solid fa-shield-cat text-jawai-gold text-xl mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold text-white">Safe & Intimate</h4>
+                            <p class="text-xs text-gray-400 mt-1">Get closer to leopards than anywhere else safely.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 bg-jawai-card p-4 rounded-xl border border-gray-800">
+                        <i class="fa-solid fa-sun text-jawai-gold text-xl mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold text-white">Stunning Landscapes</h4>
+                            <p class="text-xs text-gray-400 mt-1">Breathtaking sunrises and sunsets over dramatic hills.</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <button onclick="openModal()" class="inline-flex items-center gap-2 text-jawai-gold font-semibold hover:text-white transition-colors group">
+                        <span>Plan your Jawai adventure today</span>
+                        <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="relative">
+                <div class="absolute -inset-2 bg-gradient-to-r from-jawai-gold to-yellow-600 rounded-3xl blur opacity-25"></div>
+                <div class="relative grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1534188310041-3829ff70a5ab?auto=format&fit=crop&w=800&q=80" alt="Leopard in Jawai" class="rounded-2xl object-cover h-64 sm:h-80 w-full shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=800&q=80" alt="Jawai Landscape" class="rounded-2xl object-cover h-64 sm:h-80 w-full shadow-2xl mt-8">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Safari Packages Section -->
+    <section id="safari" class="py-20 px-4 sm:px-6 lg:px-8 bg-jawai-card/50 border-y border-gray-800/60">
+        <div class="max-w-7xl mx-auto space-y-16">
+            <div class="text-center space-y-4 max-w-2xl mx-auto">
+                <div class="inline-flex items-center gap-2 text-jawai-gold text-sm tracking-widest uppercase font-semibold">
+                    <i class="fa-solid fa-ticket"></i>
+                    <span>Exclusive Tours</span>
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-serif font-bold text-white">
+                    Choose Your <span class="text-jawai-gold italic">Safari Package</span>
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base">
+                    Select from our carefully curated jeep safari experiences designed for wildlife photographers, nature lovers, and adventure seekers.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Package 1 -->
+                <div class="bg-jawai-card rounded-3xl border border-gray-800 overflow-hidden flex flex-col justify-between hover:border-jawai-gold/50 transition-all duration-300 group">
+                    <div>
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=800&q=80" alt="Morning Safari" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute top-4 right-4 bg-jawai-dark/80 backdrop-blur-md px-3 py-1 rounded-full text-xs text-jawai-gold font-semibold border border-jawai-gold/30">
+                                Most Popular
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <h3 class="text-2xl font-serif font-bold text-white">Sunrise Leopard Safari</h3>
+                            <p class="text-gray-400 text-sm">Experience the morning awakening of Jawai. Best time for active leopard tracking and misty hill views.</p>
+                            <ul class="space-y-2 text-sm text-gray-300">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-jawai-gold"></i> 3 Hours Open Jeep Safari</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-jawai-gold"></i> Expert Local Tracker Guide</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-jawai-gold"></i> Tea / Coffee in Wilderness</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 flex items-center justify-between border-t border-gray-800/60 mt-4">
+                        <div>
+                            <span class="text-xs text-gray-400 block">Starting from</span>
+                            <span class="text-2xl font-bold text-white">₹3,500 <span class="text-xs font-normal text-gray-400">/ Jeep</span></span>
+                        </div>
+                        <button onclick="openModal('Sunrise Leopard Safari')" class="bg-jawai-gold hover:bg-yellow-600 text-jawai-dark font-semibold px-5 py-2.5 rounded-xl transition-all duration-300 text-sm">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Package 2 -->
+                <div class="bg-jawai-card rounded-3xl border border-jawai-gold overflow-hidden flex flex-col justify-between shadow-2xl transform md:-translate-y-4">
+                    <div>
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=800&q=80" alt="Sunset Safari" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute top-4 right-4 bg-jawai-gold text-jawai-dark px-3 py-1 rounded-full text-xs font-bold">
+                                Best Value
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <h3 class="text-2xl font-serif font-bold text-white">Sunset & Dam Safari</h3>
+                            <p class="text-gray-400 text-sm">Combine leopard spotting with Jawai Dam's spectacular birdwatching, crocodiles, and breathtaking golden-hour views.</p>
+                            <ul class="space-y-2 text-sm text-gray-300">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-jawai-gold"></i> 3.5 Hours Open 4x4 Jeep Ride</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-jawai-gold"></i> Crocodile & Migratory Bird Sighting</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-jawai-gold"></i> Scenic Sunset Viewpoint Stop</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 flex items-center justify-between border-t border-gray-800/60 mt-4">
+                        <div>
+                            <span class="text-xs text-gray-400 block">Starting from</span>
+                            <span class="text-2xl font-bold text-white">₹4,000 <span class="text-xs font-normal text-gray-400">/ Jeep</span></span>
+                        </div>
+                        <button onclick="openModal('Sunset & Dam Safari')" class="bg-jawai-gold hover:bg-yellow-600 text-jawai-dark font-semibold px-5 py-2.5 rounded-xl transition-all duration-300 text-sm">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Package 3 -->
+                <div class="bg-jawai-card rounded-3xl border border-gray-800 overflow-hidden flex flex-col justify-between hover:border-jawai-gold/50 transition-all duration-300 group">
+                    <div>
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1508873696983-2df5c920aac9?auto=format&fit=crop&w=800&q=80" alt="Full Day Safari" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute top-4 right-4 bg-jawai-dark/80 backdrop-blur-md px-3 py-1 rounded-full text-xs text-jawai-gold font-semibold border border-jawai-gold/30">
+                                Ultimate VIP
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <h3 class="text-2xl font-serif font-bold text-white">Full Day Wilderness Experience</h3>
+                            <p class="text-gray-400 text-sm">The complete Jawai package: Morning and evening safaris, cultural interaction with Rabari shepherds, and traditional lunch.</p>
+                            <ul class="space-y-2 text-sm text-gray-300">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-jawai-gold"></i> 2 Safari Rides (Morning & Evening)</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-jawai-gold"></i> Rabari Village Cultural Tour</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-jawai-gold"></i> Dedicated Private Jeep & Guide</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 flex items-center justify-between border-t border-gray-800/60 mt-4">
+                        <div>
+                            <span class="text-xs text-gray-400 block">Starting from</span>
+                            <span class="text-2xl font-bold text-white">₹7,500 <span class="text-xs font-normal text-gray-400">/ Jeep</span></span>
+                        </div>
+                        <button onclick="openModal('Full Day Wilderness Experience')" class="bg-jawai-gold hover:bg-yellow-600 text-jawai-dark font-semibold px-5 py-2.5 rounded-xl transition-all duration-300 text-sm">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience / Gallery Section -->
+    <section id="gallery" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
+        <div class="text-center space-y-4 max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-2 text-jawai-gold text-sm tracking-widest uppercase font-semibold">
+                <i class="fa-solid fa-camera"></i>
+                <span>Visual Journey</span>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-serif font-bold text-white">
+                Glimpses of <span class="text-jawai-gold italic">Jawai Express</span>
+            </h2>
+            <p class="text-gray-400 text-sm sm:text-base">
+                Take a sneak peek into the breathtaking encounters and dramatic landscapes awaiting you.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 h-[600px]">
+            <div class="relative rounded-2xl overflow-hidden group">
+                <img src="https://images.unsplash.com/photo-1534188310041-3829ff70a5ab?auto=format&fit=crop&w=600&q=80" alt="Leopard" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-jawai-dark/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                    <span class="text-sm font-semibold text-white">Majestic Leopard on Rocks</span>
+                </div>
+            </div>
+            <div class="relative rounded-2xl overflow-hidden group">
+                <img src="https://images.unsplash.com/photo-1508873696983-2df5c920aac9?auto=format&fit=crop&w=600&q=80" alt="Safari Jeep" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-jawai-dark/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                    <span class="text-sm font-semibold text-white">Open 4x4 Safari Jeep</span>
+                </div>
+            </div>
+            <div class="relative rounded-2xl overflow-hidden group">
+                <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=600&q=80" alt="Jawai Dam" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-jawai-dark/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                    <span class="text-sm font-semibold text-white">Jawai Dam Sunset</span>
+                </div>
+            </div>
+            <div class="relative rounded-2xl overflow-hidden group">
+                <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=600&q=80" alt="Wildlife" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-jawai-dark/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                    <span class="text-sm font-semibold text-white">Untamed Wilderness</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8 bg-jawai-card/50 border-t border-gray-800/60">
+        <div class="max-w-7xl mx-auto space-y-16">
+            <div class="text-center space-y-4 max-w-2xl mx-auto">
+                <div class="inline-flex items-center gap-2 text-jawai-gold text-sm tracking-widest uppercase font-semibold">
+                    <i class="fa-solid fa-star"></i>
+                    <span>Traveler Stories</span>
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-serif font-bold text-white">
+                    What Explorers <span class="text-jawai-gold italic">Say</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-jawai-card p-8 rounded-3xl border border-gray-800 relative">
+                    <div class="text-jawai-gold text-2xl mb-4 flex gap-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed italic mb-6">
+                        "Jawai Express gave us the most incredible wildlife experience of our lives! We spotted a mother leopard and her two cubs within 30 minutes of our safari. Highly professional team."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-jawai-gold/20 flex items-center justify-center font-bold text-jawai-gold">RS</div>
+                        <div>
+                            <h4 class="font-semibold text-white text-sm">Rahul Sharma</h4>
+                            <span class="text-xs text-gray-400">Wildlife Photographer, Delhi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-jawai-card p-8 rounded-3xl border border-gray-800 relative">
+                    <div class="text-jawai-gold text-2xl mb-4 flex gap-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed italic mb-6">
+                        "The sunset safari at Jawai Dam was magical. Our guide had an eagle eye for spotting leopards on rocks that looked completely impossible to detect. Unforgettable!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-jawai-gold/20 flex items-center justify-center font-bold text-jawai-gold">AP</div>
+                        <div>
+                            <h4 class="font-semibold text-white text-sm">Ananya Patel</h4>
+                            <span class="text-xs text-gray-400">Travel Blogger, Mumbai</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-jawai-card p-8 rounded-3xl border border-gray-800 relative">
+                    <div class="text-jawai-gold text-2xl mb-4 flex gap-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed italic mb-6">
+                        "Seamless booking, punctual jeep pickup, and exceptional local knowledge. Jawai Express is undoubtedly the best safari operator in the region. Will return soon!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-jawai-gold/20 flex items-center justify-center font-bold text-jawai-gold">DM</div>
+                        <div>
+                            <h4 class="font-semibold text-white text-sm">David Miller</h4>
+                            <span class="text-xs text-gray-400">Nature Enthusiast, UK</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-jawai-dark border-t border-gray-800 pt-16 pb-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+            <div class="space-y-4 md:col-span-1">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-jawai-gold/10 border border-jawai-gold flex items-center justify-center text-jawai-gold font-serif font-bold text-xl">
+                        JE
+                    </div>
+                    <span class="text-xl font-serif font-bold tracking-wider text-white">JAWAI<span class="text-jawai-gold">EXPRESS</span></span>
+                </div>
+                <p class="text-gray-400 text-sm">
+                    Your ultimate gateway to authentic, luxurious leopard safaris in the wilderness of Jawai, Rajasthan.
+                </p>
+                <div class="flex space-x-4 text-jawai-gold text-lg">
+                    <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <h4 class="text-white font-semibold text-base">Quick Links</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#about" class="hover:text-jawai-gold transition-colors">About Jawai</a></li>
+                    <li><a href="#safari" class="hover:text-jawai-gold transition-colors">Safari Packages</a></li>
+                    <li><a href="#experience" class="hover:text-jawai-gold transition-colors">The Experience</a></li>
+                    <li><a href="#gallery" class="hover:text-jawai-gold transition-colors">Photo Gallery</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-3">
+                <h4 class="text-white font-semibold text-base">Contact Us</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-jawai-gold"></i> Jawai Bandh, Sumerpur, Pali, Rajasthan 306126</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-jawai-gold"></i> +91 98765 43210</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-jawai-gold"></i> booking@jawaiexpress.com</li>
+                </ul>
+            </div>
+
+            <div class="space-y-3">
+                <h4 class="text-white font-semibold text-base">Safari Timings</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li class="flex justify-between"><span>Morning Safari:</span> <span class="text-jawai-gold">05:30 AM - 08:30 AM</span></li>
+                    <li class="flex justify-between"><span>Evening Safari:</span> <span class="text-jawai-gold">03:30 PM - 06:30 PM</span></li>
+                    <li class="pt-2">
+                        <button onclick="openModal()" class="w-full bg-jawai-gold text-jawai-dark font-semibold py-2.5 rounded-xl text-center text-sm transition-all hover:bg-yellow-600">
+                            Book Slot Now
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-8 border-t border-gray-800/60 text-center text-xs text-gray-500">
+            &copy; <span id="current-year"></span> Jawai Express. All Rights Reserved. Designed for Wilderness Lovers.
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-jawai-card border border-gray-800 rounded-3xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl animate-in fade-in zoom-in duration-300 my-8">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-gray-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="space-y-2 mb-6">
+                <span class="text-jawai-gold text-xs tracking-widest uppercase font-semibold">Instant Reservation</span>
+                <h3 class="text-2xl font-serif font-bold text-white">Book Your Safari</h3>
+                <p class="text-gray-400 text-xs">Fill out the details below and our concierge will contact you shortly.</p>
+            </div>
+
+            <form id="safari-form" onsubmit="handleBooking(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-gray-300 mb-1">Full Name</label>
+                    <input type="text" id="name" required class="w-full bg-jawai-dark border border-gray-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-jawai-gold transition-colors" placeholder="Enter your full name">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1">Phone Number</label>
+                        <input type="tel" id="phone" required class="w-full bg-jawai-dark border border-gray-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-jawai-gold transition-colors" placeholder="+91 98765 43210">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1">Safari Package</label>
+                        <select id="package" class="w-full bg-jawai-dark border border-gray-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-jawai-gold transition-colors">
+                            <option value="Sunrise Leopard Safari">Sunrise Leopard Safari (₹3,500)</option>
+                            <option value="Sunset & Dam Safari">Sunset & Dam Safari (₹4,000)</option>
+                            <option value="Full Day Wilderness Experience">Full Day Wilderness Experience (₹7,500)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1">Safari Date</label>
+                        <input type="date" id="date" required class="w-full bg-jawai-dark border border-gray-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-jawai-gold transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1">Time Slot</label>
+                        <select id="time" class="w-full bg-jawai-dark border border-gray-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-jawai-gold transition-colors">
+                            <option value="Morning (05:30 AM)">Morning (05:30 AM)</option>
+                            <option value="Evening (03:30 PM)">Evening (03:30 PM)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-gray-300 mb-1">Number of Guests / Jeeps</label>
+                    <input type="number" id="guests" min="1" max="10" value="1" required class="w-full bg-jawai-dark border border-gray-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-jawai-gold transition-colors">
+                </div>
+
+                <button type="submit" class="w-full bg-jawai-gold hover:bg-yellow-600 text-jawai-dark font-bold py-3.5 rounded-xl transition-all duration-300 text-base mt-4 glow-gold flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Confirm Booking Request</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-jawai-card border border-jawai-gold text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 transform translate-y-32 transition-transform duration-300">
+        <div class="w-8 h-8 rounded-full bg-jawai-gold text-jawai-dark flex items-center justify-center font-bold">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+            <h4 class="font-semibold text-sm">Booking Request Sent!</h4>
+            <p class="text-xs text-gray-400">Our team will call you shortly to confirm your slot.</p>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Set minimum date for safari booking to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').min = today;
+        document.getElementById('date').value = today;
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.toggle('hidden');
+            if(menu.classList.contains('hidden')) {
+                icon.className = 'fa-solid fa-bars text-2xl';
+            } else {
+                icon.className = 'fa-solid fa-xmark text-2xl';
+            }
+        }
+
+        // Modal Controls
+        function openModal(packageName = '') {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            if(packageName) {
+                const select = document.getElementById('package');
+                for(let i=0; i<select.options.length; i++) {
+                    if(select.options[i].value.includes(packageName)) {
+                        select.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('booking-modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Handle Form Submission
+        function handleBooking(event) {
+            event.preventDefault();
+            closeModal();
+
+            // Show Toast
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-32');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-32');
+            }, 4000);
+
+            // Reset form
+            document.getElementById('safari-form').reset();
+            document.getElementById('date').value = today;
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-jawai-dark/95', 'shadow-lg');
+            } else {
+                navbar.classList.remove('bg-jawai-dark/95', 'shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
